@@ -10,7 +10,7 @@ class CommandSubState extends FlxSubState
 	override function create() {
 		super.create();
 
-		backdrop = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		backdrop = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.WHITE);
 		backdrop.alpha = 0.5;
 		add(backdrop);
 	}
