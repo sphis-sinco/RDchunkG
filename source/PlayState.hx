@@ -11,6 +11,7 @@ class PlayState extends FlxState
 {
 	var creationGroup:FlxTypedGroup<Creation>;
 	var creationState:Dynamic = '';
+	var shadowCreation:Creation;
 
 	var warningGroup:FlxTypedGroup<FlxText>;
 
@@ -20,6 +21,11 @@ class PlayState extends FlxState
 
 		creationGroup = new FlxTypedGroup<Creation>();
 		add(creationGroup);
+
+		shadowCreation = new Creation(creationState);
+		add(shadowCreation);
+
+		changeCreation('');
 
 		warningGroup = new FlxTypedGroup<FlxText>();
 		add(warningGroup);
@@ -31,7 +37,7 @@ class PlayState extends FlxState
 
 		if (FlxG.mouse.justPressed)
 		{
-			var newCreation:Creation = new Creation();
+			var newCreation:Creation = new Creation(creationState);
 			newCreation.setPosition(FlxG.mouse.x - newCreation.width / 2, FlxG.mouse.y - newCreation.height / 2);
 
 			var overlaps:Bool = false;
@@ -69,5 +75,11 @@ class PlayState extends FlxState
 				newWarning.destroy();
 			}
 		});
+	}
+
+	function changeCreation(newcreation:Dynamic)
+	{
+		shadowCreation.state = newcreation;
+		creationState = shadowCreation.state;
 	}
 }
