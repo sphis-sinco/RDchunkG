@@ -1,3 +1,6 @@
+import flixel.input.keyboard.FlxKeyList;
+import flixel.input.keyboard.FlxKeyboard;
+import flixel.input.keyboard.FlxKey;
 import flixel.tweens.FlxTween;
 import flixel.text.FlxText;
 import flixel.group.FlxGroup.FlxTypedGroup;
@@ -24,6 +27,7 @@ class CommandSubState extends FlxSubState
 
 		input = new FlxText();
 		input.size = 16;
+		input.fieldWidth = FlxG.width;
 		add(input);
 
 		msgGroup = new FlxTypedGroup<FlxText>();
@@ -31,6 +35,61 @@ class CommandSubState extends FlxSubState
 
 		addMessage('Welcome');
 	}
+
+	function parseCommand(cmd:String)
+	{
+		trace(cmd);
+	}
+
+	var KEYS:Array<FlxKey> = [
+		A,
+		B,
+		C,
+		D,
+		E,
+		F,
+		G,
+		H,
+		I,
+		J,
+		K,
+		L,
+		M,
+		N,
+		O,
+		P,
+		Q,
+		R,
+		S,
+		T,
+		U,
+		V,
+		W,
+		X,
+		Y,
+		Z,
+		ONE,
+		TWO,
+		THREE,
+		FOUR,
+		FIVE,
+		SIX,
+		SEVEN,
+		EIGHT,
+		NINE,
+		ZERO,
+		SLASH,
+		// BACKSLASH,
+		SEMICOLON,
+		MINUS,
+		PLUS,
+		LBRACKET,
+		RBRACKET,
+		QUOTE,
+		COMMA,
+		PERIOD,
+		// GRAVEACCENT,
+	];
 
 	override function update(elapsed:Float)
 	{
@@ -40,6 +99,67 @@ class CommandSubState extends FlxSubState
 
 		if (FlxG.keys.justReleased.ESCAPE)
 			close();
+		else if (FlxG.keys.justReleased.ENTER)
+		{
+			parseCommand(input.text);
+			input.text = '';
+		}
+		else if (FlxG.keys.anyJustReleased(KEYS))
+		{
+			var key:FlxKey = cast FlxG.keys.firstJustReleased();
+			var keyString = '';
+
+			switch (key)
+			{
+				case PERIOD:
+					keyString = '.';
+				case SLASH:
+					keyString = '/';
+				case BACKSLASH:
+					keyString = '\\';
+				case GRAVEACCENT:
+					keyString = '`';
+				case COMMA:
+					keyString = ',';
+				case SEMICOLON:
+					keyString = ';';
+				case LBRACKET:
+					keyString = '[';
+				case RBRACKET:
+					keyString = ']';
+				case ONE:
+					keyString = '1';
+				case TWO:
+					keyString = '2';
+				case THREE:
+					keyString = '3';
+				case FOUR:
+					keyString = '4';
+				case FIVE:
+					keyString = '5';
+				case SIX:
+					keyString = '6';
+				case SEVEN:
+					keyString = '7';
+				case EIGHT:
+					keyString = '8';
+				case NINE:
+					keyString = '9';
+				case ZERO:
+					keyString = '0';
+				case QUOTE:
+					keyString = '"';
+				case PLUS:
+					keyString = '+';
+				case MINUS:
+					keyString = '-';
+
+				default:
+					keyString = key.toString();
+			}
+
+			input.text += keyString;
+		}
 	}
 
 	function addMessage(message:String)
