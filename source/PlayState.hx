@@ -53,6 +53,9 @@ class PlayState extends FlxState
 			else
 				warn('Overlapping creations are not supported');
 		}
+
+		if (FlxG.keys.justReleased.SLASH)
+			openSubState(new CommandSubState());
 	}
 
 	function warn(warning:String)
