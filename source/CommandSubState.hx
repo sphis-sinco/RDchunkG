@@ -12,6 +12,8 @@ class CommandSubState extends FlxSubState
 
 	var msgGroup:FlxTypedGroup<FlxText>;
 
+	var input:FlxText;
+
 	override function create()
 	{
 		super.create();
@@ -20,10 +22,21 @@ class CommandSubState extends FlxSubState
 		backdrop.alpha = 0.5;
 		add(backdrop);
 
+		input = new FlxText();
+		input.size = 16;
+		add(input);
+
 		msgGroup = new FlxTypedGroup<FlxText>();
 		add(msgGroup);
 
 		addMessage('Welcome');
+	}
+
+	override function update(elapsed:Float)
+	{
+		super.update(elapsed);
+
+		input.y = FlxG.height - input.height;
 	}
 
 	function addMessage(message:String)
