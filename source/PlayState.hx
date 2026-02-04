@@ -35,6 +35,8 @@ class PlayState extends FlxState
 	{
 		super.update(elapsed);
 
+		shadowCreation.setPosition(FlxG.mouse.x - shadowCreation.width / 2, FlxG.mouse.y - shadowCreation.height / 2);
+
 		if (FlxG.mouse.justPressed)
 		{
 			var newCreation:Creation = new Creation(creationState);
