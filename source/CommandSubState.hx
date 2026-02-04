@@ -37,6 +37,9 @@ class CommandSubState extends FlxSubState
 		super.update(elapsed);
 
 		input.y = FlxG.height - input.height;
+
+		if (FlxG.keys.justReleased.ESCAPE)
+			close();
 	}
 
 	function addMessage(message:String)
