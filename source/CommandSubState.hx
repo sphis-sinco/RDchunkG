@@ -39,6 +39,12 @@ class CommandSubState extends FlxSubState
 	function parseCommand(cmd:String)
 	{
 		trace(cmd);
+
+		switch (cmd)
+		{
+			default:
+				addMessage('Unknown Command: "$cmd"');
+		}
 	}
 
 	var KEYS:Array<FlxKey> = [
@@ -89,6 +95,7 @@ class CommandSubState extends FlxSubState
 		COMMA,
 		PERIOD,
 		// GRAVEACCENT,
+		SPACE,
 	];
 
 	override function update(elapsed:Float)
@@ -153,6 +160,8 @@ class CommandSubState extends FlxSubState
 					keyString = '+';
 				case MINUS:
 					keyString = '-';
+				case SPACE:
+					keyString = ' ';
 
 				default:
 					keyString = key.toString();
