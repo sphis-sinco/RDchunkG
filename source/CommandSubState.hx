@@ -111,17 +111,22 @@ class CommandSubState extends FlxSubState
 			parseCommand(input.text);
 			input.text = '';
 		}
+		else if (FlxG.keys.justReleased.BACKSPACE)
+		{
+			input.text = input.text.substr(0, input.text.length - 1);
+		}
 		else if (FlxG.keys.anyJustReleased(KEYS))
 		{
 			var key:FlxKey = cast FlxG.keys.firstJustReleased();
 			var keyString = '';
+			var shift = FlxG.keys.pressed.SHIFT;
 
 			switch (key)
 			{
 				case PERIOD:
 					keyString = '.';
 				case SLASH:
-					keyString = '/';
+					keyString = (shift) ? '?' : '/';
 				case BACKSLASH:
 					keyString = '\\';
 				case GRAVEACCENT:
@@ -135,25 +140,25 @@ class CommandSubState extends FlxSubState
 				case RBRACKET:
 					keyString = ']';
 				case ONE:
-					keyString = '1';
+					keyString = (shift) ? '!' : '1';
 				case TWO:
-					keyString = '2';
+					keyString = (shift) ? '@' : '2';
 				case THREE:
-					keyString = '3';
+					keyString = (shift) ? '#' : '3';
 				case FOUR:
-					keyString = '4';
+					keyString = (shift) ? '$' : '4';
 				case FIVE:
-					keyString = '5';
+					keyString = (shift) ? '%' : '5';
 				case SIX:
-					keyString = '6';
+					keyString = (shift) ? '^' : '6';
 				case SEVEN:
-					keyString = '7';
+					keyString = (shift) ? '&' : '7';
 				case EIGHT:
-					keyString = '8';
+					keyString = (shift) ? '*' : '8';
 				case NINE:
-					keyString = '9';
+					keyString = (shift) ? '(' : '9';
 				case ZERO:
-					keyString = '0';
+					keyString = (shift) ? ')' : '0';
 				case QUOTE:
 					keyString = '"';
 				case PLUS:
@@ -167,7 +172,7 @@ class CommandSubState extends FlxSubState
 					keyString = key.toString();
 			}
 
-			input.text += (FlxG.keys.pressed.SHIFT) ? keyString : keyString.toLowerCase();
+			input.text += (shift) ? keyString : keyString.toLowerCase();
 		}
 	}
 
