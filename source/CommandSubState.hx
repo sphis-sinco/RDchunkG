@@ -167,7 +167,7 @@ class CommandSubState extends FlxSubState
 					keyString = key.toString();
 			}
 
-			input.text += keyString;
+			input.text += (FlxG.keys.pressed.SHIFT) ? keyString : keyString.toLowerCase();
 		}
 	}
 
